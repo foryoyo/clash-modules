@@ -1,0 +1,20 @@
+#!name=百度地图开屏（自用）
+#!desc=foryoyo 自用，配合订阅的域名拦截。仅处理部分广告接口，版本 2026.12.26。
+#!author=foryoyo
+#!homepage=https://github.com/foryoyo/clash-modules
+
+[Map Local]
+# 先在本机返回空对象，避免等待已被订阅拒绝的上游响应。
+^https://afdconf\.baidu\.com(:443)?/afd/platform/?(\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json|Cache-Control:no-store"
+^https://ecom\.map\.baidu\.com(:443)?/ad-ops/afd/(entry|material_async)/?(\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json|Cache-Control:no-store"
+
+[URL Rewrite]
+^https://newclient\.map\.baidu\.com(:443)?/client/crossmarketing(/|\?|$) - reject
+^https://adx-strategy-api-cn\.statisticslinks\.com(:443)?/sdk/(pl_strategy|app_strategy)/?(\?|$) - reject
+
+[Body Rewrite]
+# 只处理完整的 qt=ads 参数。保留非广告字段和结构不同的 JSON。
+http-response-jq ^https://newclient\.map\.baidu\.com(:443)?/client/phpui2/?\?([^&]*&)*qt=ads(&|$) 'if (.ads.content | type) == "array" then .ads.content = [] else . end'
+
+[MITM]
+hostname = %APPEND% afdconf.baidu.com, ecom.map.baidu.com, newclient.map.baidu.com, adx-strategy-api-cn.statisticslinks.com
