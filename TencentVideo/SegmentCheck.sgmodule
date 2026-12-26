@@ -1,0 +1,12 @@
+#!name=腾讯视频分片诊断
+#!desc=foryoyo 临时对照，2026.12.26-r2。输出分片标签，测试后请停用。
+#!author=foryoyo
+#!homepage=https://github.com/foryoyo/clash-modules/tree/main/TencentVideo
+
+[General]
+# IP 直连包括 IPv4 和 IPv6。只让 TCP 80 进入 HTTP 引擎，不解密媒体主机。
+force-http-engine-hosts = %APPEND% defaultts.tc.qq.com:80, omts.tc.qq.com:80, <ip-address>:80
+
+[Script]
+# 只检查媒体文件或带分片标识的路径，查询串不参与匹配。不读取正文。
+TVSegment = type=http-request, pattern=^http://(?:(?:defaultts|omts)\.tc\.qq\.com|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+|\[[0-9a-fA-F:.]+\])(?::80)?/[^?#]*(?:svp_[0-9]|gzc_[0-9]|(?:defaultts|omts)\.tc\.qq\.com/|\.(?:ts|m4s|mp4|m3u8|flv|m4v)(?:\?|$)), script-path=https://raw.githubusercontent.com/foryoyo/clash-modules/01f0bc5b6e01bef254509b84ce328d1be291524b/TencentVideo/scripts/segment-tags.js, requires-body=false, timeout=2
