@@ -1,11 +1,11 @@
-# 维护自用模块
+# 模块维护指南
 
 [返回模块目录](README.md)
 
 ## 新增 App
 
 1. 在 GitHub 选择「Add file → Create new file」。用稳定的英文名作为 `AppID`，输入 `<AppID>/<AppID>.sgmodule`。GitHub 会随文件创建目录。同一 App 的资源放在自己的目录里，用到脚本时再建 `scripts/`。
-2. 写明自用、作者、日期和功能。只加入已核对的接口，HTTPS 解密主机按需列出。需要远程脚本时使用可直接下载的地址并说明来源。
+2. 名称只写应用名和功能，在描述中注明自用和版本日期。只加入已核对的接口，HTTPS 解密主机按需列出。需要远程脚本时使用可直接下载的地址并说明来源。
 3. 在同目录创建 `README.md`，记录导入地址、客户端要求、解密范围、依赖、已验证的功能、可能的误拦和回退办法。可以参考[百度地图](BaiduMaps/)。
 4. 提交到 `main` 后，在未登录的浏览器里打开模块原文链接，确认返回的是模块文本。验证后在[首页](README.md)表格中新增一行，按实际情况标明测试状态。
 
@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/foryoyo/clash-modules/main/<AppID>/<AppID>.sgm
 模块头可从下面开始。之后按功能添加对应的规则段。
 
 ```ini
-#!name=应用名去广告（自用）
+#!name=应用名去广告
 #!desc=foryoyo 自用，填写处理范围和版本日期。
 #!author=foryoyo
 #!homepage=https://github.com/foryoyo/clash-modules

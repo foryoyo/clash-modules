@@ -1,4 +1,4 @@
-# 百度地图开屏（自用）
+# 百度地图开屏
 
 [返回模块目录](../README.md) · [查看规则](BaiduMaps.sgmodule) · [修改历史](https://github.com/foryoyo/clash-modules/commits/main/BaiduMaps/BaiduMaps.sgmodule)
 
