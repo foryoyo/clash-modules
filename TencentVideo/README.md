@@ -2,21 +2,23 @@
 
 [返回目录](../README.md) · [主模块](TencentVideo.sgmodule) · [修改历史](https://github.com/foryoyo/clash-modules/commits/main/TencentVideo/TencentVideo.sgmodule)
 
-foryoyo 自用 · ProjectClash · `2026.12.26-r2` 测试版。两轮真机测试仍出现开屏，18 条分片记录均未命中广告双标识。只处理部分明文 HTTP 视频分片，不处理贴片、会员或已存到手机的广告。
+foryoyo 自用 · ProjectClash · 2026.12.26。当前测试未消除开屏广告，建议停用「腾讯视频配置对照」「腾讯视频分片诊断」「腾讯视频开屏」。保留自用订阅和其他 App 所需的模块。以下文件保留用于复查。
 
-## 共享域名短时对照
+## 外部启动测试
+
+此测试不依赖代理或解密。先彻底退出腾讯视频，在 iPhone 的「快捷指令」中添加「URL」操作，填入 `tenvideo://`，再添加「打开 URL」并运行。也可以用相机扫描下方二维码尝试打开。该二维码只包含 `tenvideo://`，不含外部网站或安装配置。
+
+![腾讯视频外部启动测试码](tenvideo.png)
+
+若扫码没有提示，请用快捷指令测试。分时段比较原图标和快捷指令冷启动。只有原图标出现广告而快捷指令多次进入首页时，才考虑将快捷指令添加到主屏幕。若两个入口都出现广告，则该方法对当前版本无效。该测试不能清除本机素材，也不能改变从其他入口打开时的行为。
+
+参考 [Apple 关于快捷指令 URL 方案的说明](https://support.apple.com/zh-cn/guide/shortcuts/apd68802640c/9.0/ios/26) 和[社区记录的腾讯视频入口](https://linux.do/t/topic/235208)。当前 App 版本的效果尚未验证。
+
+## 已结束的共享域名对照
 
 两轮启动均有开屏，仅第二轮手动播放正片。分片诊断分别记录 6 条和 12 条，全部使用 `svp_50112` 和 `gzc_1000102`。现有证据无法区分首页预取、开屏和播放请求，保留这组标识。停止测试时可以停用主模块和分片诊断，减少 HTTP 处理。
 
-下面的[独立测试模块](RDeliveryCheck.sgmodule)只拒绝 `rdelivery.qq.com`。这是[社区记录](https://github.com/May-3/adblock-rules/blob/85e5e9a991eee2a2f7de6e27e88f3a028098bdee/README.md)提及的候选配置主机。它在多轮启动时被访问，是否影响广告尚未证实。模块没有解密、脚本或定时器，所有 App 都可能受影响，已有 [QQ 浏览器功能受影响的反馈](https://github.com/217heidai/adblockfilters/issues/175)。
-
-```text
-https://raw.githubusercontent.com/foryoyo/clash-modules/main/TencentVideo/RDeliveryCheck.sgmodule
-```
-
-1. 保留订阅，停用「腾讯视频分片诊断」，本次对照期间保持主模块状态不变。先在对照模块关闭时冷启动一次并记录是否出现开屏。
-2. 单独启用「腾讯视频配置对照」，重连 Clash，彻底退出腾讯视频后再次打开。只观察开屏和首页，记下时间。核对该主机是否切换为 REJECT。
-3. **立即停用对照模块**，保持网络和缓存不变，再冷启动一次。若开关前后都出现广告，停用该实验规则。若仅开启时消失，分时段复测以排除频率影响。离线仍能轮播的本地素材可能不再需要网络请求。
+[独立测试模块](RDeliveryCheck.sgmodule)拒绝 `rdelivery.qq.com`。此前六轮启动在相同时间窗口内各直连 7–8 次，对照时一次启动有 28 次连接全部命中拒绝，开屏仍出现。没有证据支持把该主机加入常驻规则，且已有[其他 App 受影响的反馈](https://github.com/217heidai/adblockfilters/issues/175)。连接次数不能直接换算为耗电量。
 
 ## 主模块
 
