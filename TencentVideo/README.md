@@ -2,7 +2,21 @@
 
 [返回目录](../README.md) · [主模块](TencentVideo.sgmodule) · [修改历史](https://github.com/foryoyo/clash-modules/commits/main/TencentVideo/TencentVideo.sgmodule)
 
-foryoyo 自用 · ProjectClash · `2026.12.26-r2` 测试版。已做离线匹配测试，真机拦截效果待确认。只处理部分明文 HTTP 视频分片，不处理贴片、会员或已存到手机的广告。
+foryoyo 自用 · ProjectClash · `2026.12.26-r2` 测试版。两轮真机测试仍出现开屏，18 条分片记录均未命中广告双标识。只处理部分明文 HTTP 视频分片，不处理贴片、会员或已存到手机的广告。
+
+## 共享域名短时对照
+
+两轮启动均有开屏，仅第二轮手动播放正片。分片诊断分别记录 6 条和 12 条，全部使用 `svp_50112` 和 `gzc_1000102`。现有证据无法区分首页预取、开屏和播放请求，保留这组标识。停止测试时可以停用主模块和分片诊断，减少 HTTP 处理。
+
+下面的[独立测试模块](RDeliveryCheck.sgmodule)只拒绝 `rdelivery.qq.com`。这是[社区记录](https://github.com/May-3/adblock-rules/blob/85e5e9a991eee2a2f7de6e27e88f3a028098bdee/README.md)提及的候选配置主机。它在多轮启动时被访问，是否影响广告尚未证实。模块没有解密、脚本或定时器，所有 App 都可能受影响，已有 [QQ 浏览器功能受影响的反馈](https://github.com/217heidai/adblockfilters/issues/175)。
+
+```text
+https://raw.githubusercontent.com/foryoyo/clash-modules/main/TencentVideo/RDeliveryCheck.sgmodule
+```
+
+1. 保留订阅，停用「腾讯视频分片诊断」，本次对照期间保持主模块状态不变。先在对照模块关闭时冷启动一次并记录是否出现开屏。
+2. 单独启用「腾讯视频配置对照」，重连 Clash，彻底退出腾讯视频后再次打开。只观察开屏和首页，记下时间。核对该主机是否切换为 REJECT。
+3. **立即停用对照模块**，保持网络和缓存不变，再冷启动一次。若开关前后都出现广告，停用该实验规则。若仅开启时消失，分时段复测以排除频率影响。离线仍能轮播的本地素材可能不再需要网络请求。
 
 ## 主模块
 

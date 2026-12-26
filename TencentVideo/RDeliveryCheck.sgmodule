@@ -1,0 +1,8 @@
+#!name=腾讯视频配置对照
+#!desc=foryoyo 自用，2026.12.26。仅短时测试一个腾讯共享域名，会影响其他 App。测试后停用。
+#!author=foryoyo
+#!homepage=https://github.com/foryoyo/clash-modules/tree/main/TencentVideo
+
+[Rule]
+# 两轮启动均访问此共享主机，是否影响开屏待验证。只匹配完整域名，不覆盖其子域名。
+DOMAIN,rdelivery.qq.com,REJECT
