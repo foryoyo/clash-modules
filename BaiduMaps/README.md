@@ -1,19 +1,19 @@
 # 百度地图开屏（自用）
 
-[返回模块目录](../../README.md) · [查看规则](BaiduMaps.sgmodule) · [修改历史](https://github.com/foryoyo/clash-modules/commits/main/modules/BaiduMaps/BaiduMaps.sgmodule)
+[返回模块目录](../README.md) · [查看规则](BaiduMaps.sgmodule) · [修改历史](https://github.com/foryoyo/clash-modules/commits/main/BaiduMaps/BaiduMaps.sgmodule)
 
 版本 `2026.12.26`，面向 iPhone 上的 ProjectClash。精简版已做离线规则匹配和 JSON 改写测试，开屏效果待真机确认。
 
 ## 导入地址
 
 ```text
-https://raw.githubusercontent.com/foryoyo/clash-modules/main/modules/BaiduMaps/BaiduMaps.sgmodule
+https://raw.githubusercontent.com/foryoyo/clash-modules/main/BaiduMaps/BaiduMaps.sgmodule
 ```
 
 ## 迁移与回退
 
-1. 如果使用根目录旧链接，先停用旧的「百度地图开屏（自用）」。如果仍在用最早的三个模块，停用「百度地图精简」「百度地图开屏补充测试」「百度地图遗漏规则测试」。
-2. 在 Clash 的「模块 → 添加模块 → 链接」中粘贴上方新地址。确认来源包含 `/modules/BaiduMaps/`，只启用一个版本。若同名模块无法添加，先备份旧文件再移除旧条目。
+1. 如果使用根目录旧链接或曾经带有额外目录的旧链接，先停用旧的「百度地图开屏（自用）」。如果仍在用最早的三个模块，停用「百度地图精简」「百度地图开屏补充测试」「百度地图遗漏规则测试」。
+2. 在 Clash 的「模块 → 添加模块 → 链接」中粘贴上方新地址。确认来源包含 `/main/BaiduMaps/`，只启用一个版本。若同名模块无法添加，先备份旧文件再移除旧条目。
 3. 确认「HTTPS 解密」已打开且证书已就绪，检查正文改写有无被跳过。遇到嗅探提醒时核对当前配置的「域名嗅探」和「嗅探 DNS 映射流量」。
 4. 分时段检查开屏、搜索、路线规划和导航。确认正常后移除旧链接。若有异常，停用新模块并恢复原组合，也可用[迁移前的固定版本](https://raw.githubusercontent.com/foryoyo/clash-modules/7a8345531b442615355229ca956ed33b8cc797c2/BaiduMaps.sgmodule)回退。固定版本不会自动获得后续修改。
 
