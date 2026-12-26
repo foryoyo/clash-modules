@@ -7,6 +7,7 @@ foryoyo 自用，按 App 独立维护。每个模块都可以单独导入、更�
 | App | 功能与说明 | Clash 导入地址 | HTTPS 解密 | 验证状态 |
 | --- | --- | --- | --- | --- |
 | 百度地图 | [开屏广告](BaiduMaps/) | [复制模块链接](https://raw.githubusercontent.com/foryoyo/clash-modules/main/BaiduMaps/BaiduMaps.sgmodule) | 4 个主机 | 离线验证通过，精简版待真机确认 |
+| 腾讯视频 | [开屏广告与请求重试](TencentVideo/) | [复制模块链接](https://raw.githubusercontent.com/foryoyo/clash-modules/main/TencentVideo/TencentVideo.sgmodule) | 1 个共享广告主机 | 测试版，已验证匹配样例，待真机确认 |
 
 **旧版迁移**　百度地图现在直接位于仓库根目录下的 App 文件夹中。使用任一旧链接的设备需要[重新导入一次](BaiduMaps/#迁移与回退)。
 
