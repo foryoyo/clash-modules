@@ -1,12 +1,8 @@
 #!name=腾讯视频开屏
-#!desc=foryoyo 自用，2026.12.26-r2。仅按广告双标识拦截明文 HTTP 分片，含 IPv4 和 IPv6。
+#!desc=foryoyo 自用，2026.12.26-r3。仅测试美团广告域名，可能只拦截曝光上报，开屏效果待验证。
 #!author=foryoyo
 #!homepage=https://github.com/foryoyo/clash-modules/tree/main/TencentVideo
 
-[General]
-# IP 直连包括 IPv4 和 IPv6。只让 TCP 80 进入 HTTP 引擎，不解密媒体主机。
-force-http-engine-hosts = %APPEND% defaultts.tc.qq.com:80, omts.tc.qq.com:80, <ip-address>:80
-
-[URL Rewrite]
-# 直连 IP 的路径可能省略 CDN 名。两个完整标识必须同时位于路径中，次序不限，不匹配查询串。
-^http://(?:(?:defaultts|omts)\.tc\.qq\.com|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+|\[[0-9a-fA-F:.]+\])(?::80)?/(?=(?:[^?#]*[/_.-])?svp_1050[/_.-])(?=(?:[^?#]*[/_.-])?gzc_1000173[/_.-])[^?#]*\.(?:ts|m4s|mp4)(?:\?|$) - reject
+[Rule]
+# 美团开屏出现时该主机曾直连。仅测试完整域名，避免影响美团主站和腾讯视频共享素材。
+DOMAIN,impdsp.meituan.com,REJECT
